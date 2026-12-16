@@ -410,7 +410,10 @@ Q.addEventListener('click',e=>{
   if(b.dataset.copy){
     const t=document.getElementById(b.dataset.copy),T=document.getElementById('toast-'+b.dataset.copy);
     const ok=()=>T.textContent='복사했어요! ChatGPT에 붙여 넣으세요.';
-    navigator.clipboard?navigator.clipboard.writeText(t.value).then(ok,()=>{t.select();T.textContent='글이 선택됐어요. Ctrl+C를 눌러 복사하세요.'}):(t.select(),T.textContent='글이 선택됐어요. Ctrl+C를 눌러 복사하세요.');
+    const no=()=>{t.select();T.textContent='글이 선택됐어요. Ctrl+C를 눌러 복사하세요.'};
+    t.focus();t.select();t.setSelectionRange(0,t.value.length);
+    let c=false;try{c=document.execCommand('copy')}catch(e){}
+    c?ok():navigator.clipboard?navigator.clipboard.writeText(t.value).then(ok,no):no();
   }
   if(b.dataset.reset!==undefined){
     if(b.dataset.armed){
